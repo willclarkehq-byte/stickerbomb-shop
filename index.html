@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kulitan stickers · Sticker Bomb</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero-art{position:relative}
+  .hero-art .hero-no-ai{
+    position:absolute;
+    right:-10px;
+    bottom:-18px;
+    width:185px;
+    max-width:44%;
+    margin:0;
+    transform:none;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.18));
+    z-index:2;
+  }
+  /* ---- mobile optimisation (desktop unchanged) ---- */
+  html,body{overflow-x:hidden;max-width:100%}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  img,svg{max-width:100%}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;touch-action:manipulation}
+  a,button{-webkit-tap-highlight-color:rgba(255,127,189,.35)}
+  @media (max-width:760px){
+    .hero-art .hero-no-ai{width:125px;right:6px;bottom:-10px}
+    .nav{padding-top:10px;padding-bottom:6px}
+    .brand{display:inline-flex;align-items:center;min-height:44px}
+    .nav nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+    .nav nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;min-width:0;padding:0 2px;white-space:nowrap;
+    }
+    .cta{gap:12px}
+    .btn{min-height:50px;padding:12px 24px;font-size:14px}
+    .btn.big{min-height:54px;padding:14px 32px;font-size:15px}
+    .flag-blurb{font-size:18px}
+    .note{font-size:14px}
+    .footer{font-size:13px}
+    h1{font-size:clamp(64px,22vw,96px)}
+    h2{font-size:clamp(32px,9vw,40px)}
+    .earlier h2{font-size:28px}
+    .flag-copy h2{font-size:clamp(56px,17vw,68px)}
+  }
+  @media (max-width:380px){
+    .nav nav a{font-size:12px;letter-spacing:.1em}
+  }
+  @media (max-width:400px){
+    .cta .btn{flex:1 1 0;min-width:0;padding-left:14px;padding-right:14px;white-space:nowrap}
+    .card{padding:22px 16px 20px}
+    .mini-grid{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ shared line-art symbols ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Flagship: Kulitan, pink + black, with a cheeky winking face -->
+    <symbol id="stk-kulitan" viewBox="0 0 320 320">
+      <!-- white die-cut border -->
+      <circle cx="160" cy="160" r="150" fill="#ffffff" stroke="#141414" stroke-width="3"/>
+      <!-- pink field -->
+      <circle cx="160" cy="160" r="136" fill="#ff7fbd" stroke="#141414" stroke-width="2.5"/>
+      <circle cx="160" cy="160" r="126" fill="none" stroke="#141414" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <!-- cheeky face: left eye open, right eye winking -->
+      <g fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="132" cy="96" r="5" fill="#141414"/>
+        <path d="M176 98 Q186 88 196 98"/>
+        <!-- raised brow over the wink -->
+        <path d="M174 80 Q186 72 198 78" stroke-width="2.4"/>
+        <!-- grin with tongue -->
+        <path d="M136 112 Q160 136 188 112"/>
+        <path d="M156 124 Q164 136 174 124" fill="#141414"/>
+      </g>
+      <!-- blush -->
+      <g fill="#141414" opacity=".18">
+        <ellipse cx="116" cy="112" rx="9" ry="5"/>
+        <ellipse cx="208" cy="110" rx="9" ry="5"/>
+      </g>
+      <!-- word -->
+      <text x="163" y="214" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="74" fill="#141414" transform="rotate(-4 163 200)">Kulitan</text>
+      <!-- little underline swash -->
+      <path d="M92 232 Q160 246 232 226" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- tiny spark lines -->
+      <g stroke="#141414" stroke-width="2.4" stroke-linecap="round">
+        <path d="M70 150 l-10 -6 M74 170 l-12 2"/>
+        <path d="M250 150 l10 -6 M246 170 l12 2"/>
+      </g>
+    </symbol>
+
+    <!-- Drop: sige -->
+    <symbol id="stk-sige" viewBox="14 14 272 272">
+      <rect x="18" y="18" width="264" height="264" rx="52" fill="#ffffff" stroke="#141414" stroke-width="3"/>
+      <rect x="34" y="34" width="232" height="232" rx="40" fill="#ffd1e6" stroke="#141414" stroke-width="2"/>
+      <!-- go arrow -->
+      <g fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M96 92 H176"/>
+        <path d="M160 76 L178 92 L160 108"/>
+        <path d="M112 116 H150" stroke-width="2" opacity=".6"/>
+      </g>
+      <text x="150" y="196" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="84" fill="#141414">sige</text>
+      <path d="M100 214 Q150 224 200 212" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Drop: bes -->
+    <symbol id="stk-bes" viewBox="14 14 272 272">
+      <rect x="18" y="18" width="264" height="264" rx="52" fill="#ffffff" stroke="#141414" stroke-width="3"/>
+      <rect x="34" y="34" width="232" height="232" rx="40" fill="#ffd1e6" stroke="#141414" stroke-width="2"/>
+      <!-- two friends: overlapping circles holding hands -->
+      <g fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="126" cy="92" r="20"/>
+        <circle cx="174" cy="92" r="20"/>
+        <path d="M120 90 h.1 M132 90 h.1 M168 90 h.1 M180 90 h.1" stroke-width="4"/>
+        <path d="M119 99 Q126 105 133 99 M167 99 Q174 105 181 99" stroke-width="2"/>
+      </g>
+      <text x="150" y="200" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="92" fill="#141414">bes</text>
+      <path d="M108 216 Q150 226 192 214" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Drop: kilig -->
+    <symbol id="stk-kilig" viewBox="14 14 272 272">
+      <rect x="18" y="18" width="264" height="264" rx="52" fill="#ffffff" stroke="#141414" stroke-width="3"/>
+      <rect x="34" y="34" width="232" height="232" rx="40" fill="#ffd1e6" stroke="#141414" stroke-width="2"/>
+      <!-- fluttering heart -->
+      <g fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 112 C140 96 116 100 118 118 C120 130 138 140 150 150 C162 140 180 130 182 118 C184 100 160 96 150 112 Z" fill="#ff7fbd"/>
+        <path d="M100 104 q-8 -6 -4 -14 M96 126 h-12"/>
+        <path d="M200 104 q8 -6 4 -14 M204 126 h12"/>
+      </g>
+      <text x="150" y="212" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="80" fill="#141414">kilig</text>
+      <path d="M104 228 Q150 238 196 226" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- New drop: Huwag Kang Sweet, deadpan face -->
+    <symbol id="stk-huwag" viewBox="0 0 1000 1000">
+  <!-- Huwag Kang Sweet: die-cut sticker, black line art on white, one pink accent -->
+  <!-- white die-cut border -->
+  <rect x="40" y="40" width="920" height="920" rx="170" fill="#ffffff" stroke="#141414" stroke-width="9" stroke-linejoin="round"/>
+  <!-- thin pink accent outline, just inside the border -->
+  <rect x="78" y="78" width="844" height="844" rx="140" fill="none" stroke="#ff7fbd" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- oval head, slightly hand-drawn -->
+  <path d="M500 168
+           C612 166 690 262 688 382
+           C686 500 606 578 498 580
+           C390 582 312 500 313 381
+           C314 262 390 170 500 168 Z"
+        fill="#ffffff" stroke="#141414" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- ears -->
+  <path d="M314 352 C282 344 272 392 300 414 C310 422 318 420 322 412" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+  <path d="M687 352 C719 344 729 392 701 414 C691 422 683 420 679 412" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- dot eyes -->
+  <circle cx="440" cy="360" r="13" fill="#141414"/>
+  <circle cx="560" cy="360" r="13" fill="#141414"/>
+
+  <!-- flat mouth -->
+  <path d="M446 470 L556 468" fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- phrase -->
+  <text x="500" y="745" text-anchor="middle" font-family="Jost, 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="92" letter-spacing="1" fill="#141414">huwag kang</text>
+  <text x="500" y="852" text-anchor="middle" font-family="Jost, 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="104" letter-spacing="2" fill="#141414">sweet</text>
+</symbol>
+
+    <!-- Earlier designs (kept small, secondary) -->
+    <symbol id="stk-444" viewBox="0 0 300 300">
+      <g fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="22" y="22" width="256" height="256" rx="46" stroke-width="2"/>
+        <circle cx="150" cy="136" r="84" stroke-width="1.8"/>
+        <g stroke-width="1.4">
+          <path d="M150 42 V32 M150 230 V240 M56 136 H46 M244 136 H254"/>
+          <path d="M197 89 L204 82 M103 89 L96 82 M197 183 L204 190 M103 183 L96 190"/>
+          <path d="M103 55 L99 47 M197 55 L201 47 M69 89 L61 85 M231 89 L239 85 M69 183 L61 187 M231 183 L239 187"/>
+        </g>
+        <path d="M150 136 L180.8 175.4" stroke-width="3"/>
+        <path d="M150 136 L86.4 142.7" stroke-width="2.4"/>
+        <circle cx="150" cy="136" r="4" fill="#141414" stroke="none"/>
+      </g>
+      <text x="150" y="262" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="36" letter-spacing="3" fill="#141414">4 : 44</text>
+    </symbol>
+
+    <symbol id="stk-34" viewBox="0 0 300 300">
+      <g fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="22" y="22" width="256" height="256" rx="46" stroke-width="2"/>
+        <path d="M56 104 L244 100" stroke-width="2.2"/>
+        <path d="M150 104 L128 146 L172 146 Z" stroke-width="1.8"/>
+        <path d="M112 148 H188" stroke-width="2"/>
+        <path d="M62 104 L40 160 M62 104 L86 160" stroke-width="1.2"/>
+        <path d="M32 160 L42 176 H84 L94 160" stroke-width="1.8"/>
+        <path d="M238 100 L216 158 M238 100 L262 158" stroke-width="1.2"/>
+        <path d="M208 158 L218 174 H260 L270 158" stroke-width="1.8"/>
+      </g>
+      <text x="63" y="152" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="54" fill="#141414">3</text>
+      <text x="238" y="150" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="54" fill="#141414">4</text>
+      <text x="150" y="236" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="50" fill="#141414">or?</text>
+    </symbol>
+
+    <symbol id="stk-yhprum" viewBox="0 0 300 300">
+      <g fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="22" y="22" width="256" height="256" rx="46" stroke-width="2"/>
+        <circle cx="140" cy="108" r="58" stroke-width="1.8"/>
+        <circle cx="120" cy="94" r="4" fill="#141414" stroke="none"/>
+        <circle cx="160" cy="94" r="4" fill="#141414" stroke="none"/>
+        <path d="M114 136 Q140 116 166 136" stroke-width="2.4"/>
+        <path d="M176 44 A80 80 0 1 1 74 150" stroke-width="1.6"/>
+        <path d="M74 150 L64 132 M74 150 L92 142" stroke-width="1.6"/>
+      </g>
+      <text x="150" y="224" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="24" fill="#141414">anything that can go right,</text>
+      <text x="150" y="252" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="28" fill="#141414">will go right</text>
+    </symbol>
+
+    <!-- No AI stark prohibition badge -->
+    <symbol id="stk-no-ai" viewBox="0 0 320 320">
+      <!-- clean white disc -->
+      <circle cx="160" cy="160" r="146" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+      <!-- stark heavy grotesque AI -->
+      <text x="160" y="196" text-anchor="middle" font-family=""Helvetica Neue", Helvetica, Arial, sans-serif" font-size="116" font-weight="900" letter-spacing="-2" fill="#111111">AI</text>
+      <!-- ISO-style red prohibition circle and diagonal bar -->
+      <circle cx="160" cy="160" r="118" fill="none" stroke="#d61f26" stroke-width="24"/>
+      <line x1="76" y1="76" x2="244" y2="244" stroke="#d61f26" stroke-width="24" stroke-linecap="butt"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top">Sticker Bomb</a>
+  <nav>
+    <a href="#kulitan">Kulitan</a>
+    <a href="#drops">Drops</a>
+    <a href="#chibi">Chibi</a>
+    <a href="#about">About</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Tagalog word stickers · Manila</p>
+      <h1>Kulitan<span class="dot">.</span></h1>
+      <p class="sub-brand">Flagship sticker by <strong>Sticker Bomb</strong></p>
+      <p class="lede">Pink and black.<br>A little makulit.</p>
+      <div class="cta">
+        <a class="btn" href="#kulitan">See Kulitan</a>
+        <a class="btn ghost" href="#order">Order via DM</a>
+      </div>
+      <p class="price">Packs ₱150–₱180</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Kulitan sticker: pink circle with a winking cheeky face and the word Kulitan in black"><use href="#stk-kulitan"/></svg>
+      <svg class="hero-no-ai" viewBox="0 0 320 320" role="img" aria-label="No AI sticker: chunky AI lettering inside a red circle with a diagonal slash through it"><use href="#stk-no-ai"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ FLAGSHIP ============ -->
+  <section id="kulitan" class="section flagship">
+    <p class="kicker">Flagship sticker</p>
+    <div class="flag-grid">
+      <div class="flag-art">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Kulitan sticker"><use href="#stk-kulitan"/></svg>
+      </div>
+      <div class="flag-copy">
+        <h2>Kulitan</h2>
+        <p class="meaning">naughty · mischievous</p>
+        <p class="flag-blurb">For the friend who can't behave.<br>Cheeky, persistent, a little kulit.</p>
+        <p class="note">Pink and black. Concept art, to be redrawn by hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DROPS ============ -->
+  <section id="drops" class="section drops">
+    <p class="kicker">Coming next</p>
+    <h2>Bilingual culture drops</h2>
+    <p class="sub">Tagalog words. English on the back.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="sticker"><svg viewBox="0 0 300 300" role="img" aria-label="sige sticker"><use href="#stk-sige"/></svg></div>
+        <h3>sige</h3>
+        <p class="gloss">go on · alright</p>
+      </article>
+      <article class="card">
+        <div class="sticker"><svg viewBox="0 0 300 300" role="img" aria-label="bes sticker"><use href="#stk-bes"/></svg></div>
+        <h3>bes</h3>
+        <p class="gloss">best friend</p>
+      </article>
+      <article class="card">
+        <div class="sticker"><svg viewBox="0 0 300 300" role="img" aria-label="kilig sticker"><use href="#stk-kilig"/></svg></div>
+        <h3>kilig</h3>
+        <p class="gloss">butterflies · happy thrill</p>
+      </article>
+    </div>
+
+    <!-- new entry -->
+    <div class="grid single">
+      <article class="card">
+        <div class="sticker"><svg viewBox="0 0 1000 1000" role="img" aria-label="Huwag Kang Sweet sticker: deadpan oval face with dot eyes and a flat mouth, pink outline"><use href="#stk-huwag"/></svg></div>
+        <h3>Huwag Kang Sweet</h3>
+        <p class="gloss">deadpan advice</p>
+      </article>
+    </div>
+</section>
+
+  <!-- ============ CHIBI DIRECTION ============ -->
+  <section id="chibi" class="section chibi">
+    <p class="kicker">New direction</p>
+    <h2>Chibi stickers</h2>
+    <p class="sub">K-pop fan style. Pastel pink and lavender, sparkly accents.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="sticker"><img src="stickers/kulitan-chibi.png" alt="Kulitan chibi sticker: winking chibi character with bubbly pastel Kulitan lettering" width="1000" height="1000"></div>
+        <h3>Kulitan</h3>
+        <p class="gloss">chibi · winking</p>
+      </article>
+      <article class="card">
+        <div class="sticker"><img src="stickers/kape-muna-chibi.png" alt="Kape Muna chibi sticker: chibi cat holding an iced coffee" width="1000" height="1000"></div>
+        <h3>Kape Muna</h3>
+        <p class="gloss">chibi cat · iced coffee</p>
+      </article>
+      <article class="card">
+        <div class="sticker"><img src="stickers/huwag-kang-sweet-chibi.png" alt="Huwag Kang Sweet chibi sticker: deadpan chibi star character" width="1000" height="1000"></div>
+        <h3>Huwag Kang Sweet</h3>
+        <p class="gloss">chibi star · deadpan</p>
+      </article>
+    </div>
+
+    <div class="grid single">
+      <article class="card">
+        <div class="sticker"><svg viewBox="0 0 320 320" role="img" aria-label="No AI sticker: chunky AI lettering inside a red circle with a diagonal slash through it"><use href="#stk-no-ai"/></svg></div>
+        <h3>No AI</h3>
+        <p class="gloss">human-made · zero AI</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section about">
+    <h2>About</h2>
+    <p class="about-text">Small sticker packs, drawn by hand.<br>Tagalog words for Manila and beyond.<br>Made in Makati.</p>
+  </section>
+
+  <!-- ============ EARLIER DESIGNS (secondary) ============ -->
+  <section id="earlier" class="section earlier">
+    <h2>Earlier designs</h2>
+    <p class="sub">From the first sketch round.</p>
+    <div class="mini-grid">
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="4:44 clock sticker"><use href="#stk-444"/></svg>
+        <figcaption>4 : 44</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="3 or 4 balance scale sticker"><use href="#stk-34"/></svg>
+        <figcaption>3 or 4?</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Yhprum sticker"><use href="#stk-yhprum"/></svg>
+        <figcaption>Yhprum</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ ORDER ============ -->
+  <section id="order" class="section order">
+    <h2>Order</h2>
+    <p class="sub">Send a DM on Instagram to order.</p>
+    <a class="btn big" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Order via DM</a>
+    <p class="handle">Instagram handle coming soon</p>
+    <ul class="order-info">
+      <li><span>Packs</span><strong>₱150–₱180</strong></li>
+      <li><span>Payment</span><strong>QR Ph / GCash coming later</strong></li>
+      <li><span>Pickup / delivery</span><strong>Arrange in DM</strong></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Sticker Bomb · Made in Makati, Manila</p>
+</footer>
+
+<script src="script.js"><\/script>
+</body>
+</html>
