@@ -191,7 +191,7 @@ main{overflow:hidden}
 .tape--a{left:-16px;top:6px;transform:rotate(-34deg)}
 .tape--b{right:-20px;top:10px;transform:rotate(30deg)}
 .hero-slap{position:absolute;z-index:6}
-.hero-slap--444{width:40%;left:-12%;bottom:-11%;transform:rotate(-12deg)}
+.hero-slap--nosig{width:40%;left:-12%;bottom:-11%;transform:rotate(-12deg)}
 .hero-crown{position:absolute;z-index:6;width:80px;left:44%;top:-50px;transform:rotate(-8deg)}
 .crown-doodle{width:100%;height:auto;display:block;overflow:visible}
 
@@ -372,7 +372,7 @@ main{overflow:hidden}
   .board-note--br{right:18px;bottom:14px;font-size:24px}
   .tape{width:100px;height:30px}
   .tape--a{left:-8px} .tape--b{right:-8px}
-  .hero-slap--444{width:38%;left:-7%;bottom:-9%}
+  .hero-slap--nosig{width:38%;left:-7%;bottom:-9%}
   .hero-crown{width:62px;top:-38px;left:46%}
   .divider{height:30px}
   .flagship{padding:50px 14px 30px}
