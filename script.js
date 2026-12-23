@@ -61,7 +61,7 @@
 
   // ---------- slap-down reveals
   var SLAP = '.tile, .slap, .sb-slap, .flyer, .hero-slap, .order-slap, .order-slap2, .about-art';
-  var SOFT = '.line-copy, .flag-study, .receipt, .about-paper, .board-wrap, .pole';
+  var SOFT = '.line-copy, .flag-study, .receipt, .about-paper, .board-wrap, .pole, .howto-steps li, .custom-paper, .mystery-badge';
   $$(SLAP + ',' + SOFT).forEach(function (el, i) {
     el.classList.add('rv');
     if (el.matches(SOFT)) el.classList.add('rv--soft');

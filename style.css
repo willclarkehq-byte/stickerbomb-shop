@@ -60,7 +60,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 }
 .ticker-track{
   display:flex;width:max-content;align-items:center;
-  animation:tick 42s linear infinite;-webkit-animation:tick 42s linear infinite;
+  animation:tick 52s linear infinite;-webkit-animation:tick 52s linear infinite;
   -webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);
 }
 .ticker-seq{display:inline-block;flex:none;color:#b6ff00}
@@ -283,6 +283,34 @@ main{overflow:hidden}
 .notes-ribs svg{width:100%;height:auto;display:block}
 .notes-crown{position:absolute;right:26px;top:122px;width:58px;transform:rotate(12deg)}
 
+/* ================= HOW TO ORDER ================= */
+.howto{max-width:1240px;margin:0 auto;padding:20px 32px 30px}
+.howto-title{font-family:var(--marker);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.95;margin:0;color:var(--bone)}
+.howto-title .x{color:#7d786c;font-size:.55em;vertical-align:.35em}
+.howto-sub{font-family:var(--mono);font-size:15.5px;color:#cfc8b8;margin:14px 0 0;max-width:560px}
+.howto-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.howto-steps li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;background-color:var(--bone2);background-image:var(--grain-paper);color:var(--ink);padding:22px 20px 20px;transform:rotate(var(--r, -0.6deg));box-shadow:6px 8px 0 rgba(0,0,0,.35)}
+.howto-steps li:nth-child(2){--r:.8deg}
+.howto-steps li:nth-child(3){--r:.5deg}
+.howto-steps li:nth-child(4){--r:-1deg}
+.howto-n{display:grid;place-items:center;width:64px;height:64px;font-family:var(--marker);font-size:28px;border:3px solid var(--verm);border-radius:52% 48% 55% 45%/48% 54% 46% 52%;transform:rotate(-8deg);background:var(--cad)}
+.howto-steps h3{font-family:var(--marker);font-weight:400;font-size:28px;line-height:1.05;margin:0 0 8px}
+.howto-steps h3 a{color:var(--verm);text-decoration:none;background:var(--uline) left 92%/100% 8px no-repeat}
+.howto-steps p{margin:0;font-family:var(--mono);font-size:14px;line-height:1.5}
+.mystery-badge{display:inline-block;margin:28px 0 0;padding:10px 16px;font-family:var(--marker);font-size:22px;line-height:1.15;color:var(--ink);background:var(--cad);border:3px solid var(--ink);box-shadow:5px 6px 0 var(--verm);transform:rotate(-1.4deg)}
+.wall-tag{margin:16px 0 0;font-family:var(--marker);font-size:24px;color:var(--bone);transform:rotate(-1deg)}
+.wall-tag a{color:var(--cad);text-decoration:none;background:var(--uline) left 92%/100% 8px no-repeat}
+
+/* ================= CUSTOM ================= */
+.custom{max-width:1240px;margin:0 auto;padding:30px 32px 50px}
+.custom-paper{position:relative;background-color:var(--bone);background-image:var(--grain-paper);color:var(--ink);padding:52px 48px 44px;transform:rotate(1deg);box-shadow:8px 10px 0 rgba(0,0,0,.4)}
+.custom-paper .tape--c{right:36px;top:-8px;transform:rotate(7deg)}
+.custom-title{font-family:var(--marker);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.98;margin:4px 0 16px}
+.custom-title .x{font-size:.5em;color:#8b8577}
+.custom-lede{font-family:var(--mono);font-size:16px;line-height:1.6;margin:0 0 12px;max-width:640px}
+.custom-note{font-family:var(--marker);font-size:22px;margin:0 0 22px;color:var(--verm)}
+.custom .btn{margin-top:4px}
+
 /* ================= ABOUT ================= */
 .about{max-width:1240px;margin:0 auto;padding:80px 32px 60px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center}
 .about-paper{position:relative;background-color:var(--bone2);background-image:var(--grain-paper);color:var(--ink);clip-path:polygon(0.00% 0.66%,2.94% 0.92%,5.88% 0.93%,8.82% 0.20%,11.76% 0.02%,14.71% 0.52%,17.65% 0.38%,20.59% 1.13%,23.53% 0.97%,26.47% 0.84%,29.41% 0.78%,32.35% 0.93%,35.29% 0.20%,38.24% 0.62%,41.18% 0.23%,44.12% 1.27%,47.06% 0.08%,50.00% 1.15%,52.94% 0.10%,55.88% 0.96%,58.82% 0.47%,61.76% 0.57%,64.71% 1.18%,67.65% 0.03%,70.59% 0.09%,73.53% 1.28%,76.47% 0.71%,79.41% 0.13%,82.35% 1.38%,85.29% 1.33%,88.24% 0.16%,91.18% 0.59%,94.12% 0.19%,97.06% 0.44%,100.00% 0.87%,99.77% 2.94%,99.02% 5.88%,99.93% 8.82%,99.76% 11.76%,98.86% 14.71%,99.44% 17.65%,99.41% 20.59%,99.17% 23.53%,99.33% 26.47%,99.46% 29.41%,99.96% 32.35%,98.98% 35.29%,98.65% 38.24%,98.63% 41.18%,99.07% 44.12%,99.50% 47.06%,99.49% 50.00%,99.03% 52.94%,99.06% 55.88%,99.84% 58.82%,99.67% 61.76%,99.49% 64.71%,99.28% 67.65%,98.87% 70.59%,99.30% 73.53%,99.96% 76.47%,98.85% 79.41%,99.40% 82.35%,99.27% 85.29%,99.69% 88.24%,99.40% 91.18%,99.46% 94.12%,98.92% 97.06%,99.86% 100.00%,97.06% 99.23%,94.12% 99.75%,91.18% 99.03%,88.24% 99.95%,85.29% 99.61%,82.35% 99.52%,79.41% 99.11%,76.47% 99.93%,73.53% 99.36%,70.59% 99.71%,67.65% 99.61%,64.71% 99.33%,61.76% 98.66%,58.82% 99.33%,55.88% 98.66%,52.94% 99.77%,50.00% 98.71%,47.06% 99.49%,44.12% 99.74%,41.18% 98.95%,38.24% 98.72%,35.29% 99.99%,32.35% 99.62%,29.41% 98.92%,26.47% 99.52%,23.53% 99.66%,20.59% 99.99%,17.65% 99.94%,14.71% 99.13%,11.76% 98.62%,8.82% 98.60%,5.88% 99.29%,2.94% 99.97%,0.00% 99.55%,1.10% 97.06%,1.16% 94.12%,0.90% 91.18%,0.32% 88.24%,0.74% 85.29%,0.67% 82.35%,0.88% 79.41%,0.37% 76.47%,1.33% 73.53%,1.25% 70.59%,0.23% 67.65%,0.41% 64.71%,1.22% 61.76%,0.39% 58.82%,1.32% 55.88%,0.72% 52.94%,0.97% 50.00%,0.99% 47.06%,0.30% 44.12%,0.40% 41.18%,0.36% 38.24%,0.96% 35.29%,0.97% 32.35%,0.18% 29.41%,1.24% 26.47%,0.59% 23.53%,0.34% 20.59%,0.61% 17.65%,1.37% 14.71%,0.78% 11.76%,0.87% 8.82%,1.29% 5.88%,1.35% 2.94%);padding:60px 54px 50px;transform:rotate(-1.2deg)}
@@ -342,6 +370,7 @@ main{overflow:hidden}
   .flag-grid{grid-template-columns:1fr;gap:20px}
   .about{grid-template-columns:1fr}
   .order-grid{grid-template-columns:1fr;gap:30px}
+  .howto-steps{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .nav{padding:10px 16px 8px;flex-wrap:wrap;gap:4px 12px}
@@ -393,6 +422,14 @@ main{overflow:hidden}
   .facts{grid-template-columns:1fr}
   .about-art{max-width:330px}
   .about-scrawl{font-size:44px}
+  .howto{padding:10px 18px 20px}
+  .howto-steps li{grid-template-columns:58px 1fr;padding:18px 16px}
+  .howto-n{width:52px;height:52px;font-size:22px}
+  .howto-steps h3{font-size:24px}
+  .mystery-badge{font-size:20px}
+  .wall-tag{font-size:22px}
+  .custom{padding:20px 14px 40px}
+  .custom-paper{padding:42px 22px 36px}
   .order{padding:50px 18px 80px}
   .receipt{padding:40px 20px;width:94%;transform:rotate(-1deg)}
   .r-lines div{flex-wrap:wrap;gap:2px 12px}
@@ -579,10 +616,12 @@ main{overflow:hidden}
   .price,.price-num,.board-note,.flag-title,.drops-title,.drops-sub,.rail-cue,
   .tile-name,.tile-flag,.yh-note,.notes-title,.notes-scrawl,.about-title,
   .about-scrawl,.order-title,.r-brand,.order-scrawl,.footer-brand,.facts b,
-  .spec dd,.r-lines dd,.tile-foot a,.nn{
+  .spec dd,.r-lines dd,.tile-foot a,.nn,.howto-title,.howto-steps h3,.howto-n,
+  .mystery-badge,.wall-tag,.custom-title,.custom-note{
     font-family:var(--script);
   }
-  .flag-title,.drops-title,.about-title,.order-title,.notes-title,.tile-name{
+  .flag-title,.drops-title,.about-title,.order-title,.notes-title,.tile-name,
+  .howto-title,.custom-title,.howto-steps h3{
     line-height:1.12;
   }
   .footer-brand{line-height:1.2}
